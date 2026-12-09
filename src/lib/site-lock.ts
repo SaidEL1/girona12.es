@@ -26,7 +26,12 @@ export function isSiteLockPublicPath(pathname: string): boolean {
   }
 
   // Exact PDF digital menu viewer (printed QR target).
-  if (new RegExp(`^/${LOCALE}/menu-original(?:/|$)`).test(pathname)) {
+  // Locale-prefixed and bare `/menu-original` (locale proxy then redirects).
+  if (
+    pathname === "/menu-original" ||
+    pathname.startsWith("/menu-original/") ||
+    new RegExp(`^/${LOCALE}/menu-original(?:/|$)`).test(pathname)
+  ) {
     return true;
   }
 

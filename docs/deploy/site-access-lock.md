@@ -2,7 +2,7 @@
 
 ## Goal
 
-- **Public:** `/{es|en|ar}/menu-original`, `/menu/pages/*.webp`, `/menu/qr/*`, and Next static assets needed to render the menu
+- **Public:** `/{es|en|ar}/menu-original` (and bare `/menu-original` → locale redirect), `/menu/pages/*.webp`, `/menu/qr/*`, and Next static assets needed to render the menu
 - **Restricted:** home, restaurante, galería, contacto, `/menu` dataset UI, design-foundation, etc. → temporary notice at `/{locale}/acceso-restringido`
 
 ## Approach
