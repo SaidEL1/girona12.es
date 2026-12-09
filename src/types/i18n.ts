@@ -116,6 +116,13 @@ export interface Dictionary {
     jumpConfirm: string;
     jumpCancel: string;
   };
+  /** Temporary notice while non-menu pages stay locked pending payment. */
+  siteLockPage: {
+    title: string;
+    headline: string;
+    body: string;
+    menuCta: string;
+  };
   footer: {
     rights: string;
     discovery: string;
