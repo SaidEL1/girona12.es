@@ -103,6 +103,12 @@ export const es: Dictionary = {
     jumpConfirm: "Ir",
     jumpCancel: "Cancelar",
   },
+  siteLockPage: {
+    title: "Sitio temporalmente restringido",
+    headline: "El sitio web completo estará disponible en breve",
+    body: "El resto del sitio web de GERONA 12 permanece temporalmente restringido hasta completar el pago acordado del proyecto. La carta digital sigue disponible para consulta pública.",
+    menuCta: "Abrir la carta digital",
+  },
   footer: {
     rights: "Todos los derechos reservados.",
     discovery: "Al Baraka Digital",

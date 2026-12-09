@@ -103,6 +103,12 @@ export const en: Dictionary = {
     jumpConfirm: "Go",
     jumpCancel: "Cancel",
   },
+  siteLockPage: {
+    title: "Website temporarily restricted",
+    headline: "The full website will be available soon",
+    body: "The rest of the GERONA 12 website remains temporarily restricted until the agreed project payment is completed. The digital menu stays publicly available.",
+    menuCta: "Open the digital menu",
+  },
   footer: {
     rights: "All rights reserved.",
     discovery: "Al Baraka Digital",
