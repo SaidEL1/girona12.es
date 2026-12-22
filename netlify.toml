@@ -1,4 +1,4 @@
-# TD OPTION C — ACTIVE (2026-12-08 «كمل» GO)
+# TD OPTION C — ACTIVE
 # Deploy as a SEPARATE Netlify site named exactly `girona12`.
 # Do NOT attach to main app site `gerona12`. Do NOT rename the main site.
 #
@@ -9,16 +9,13 @@
 #
 # Purpose ONLY: preserve previously printed QR codes that encode
 #   https://girona12.netlify.app/es/menu-original
-# by 301-redirecting every path to the live app:
-#   https://gerona12.netlify.app/:splat
+# by 301-redirecting every path to the public Arabic menu:
+#   https://gerona12.netlify.app/ar/menu-original
 #
-# Deploy this folder as a SEPARATE Netlify site (manual drag-and-drop).
+# Deploy this folder as a SEPARATE Netlify site.
 # Do NOT attach this config to the main GERONA 12 app (`gerona12`).
 # Do NOT change the main app build / OpenNext pipeline.
 # Do NOT regenerate QR assets or touch menu WebP pages.
-#
-# Query strings: Netlify appends the original request query string to the
-# destination by default for splat redirects (e.g. ?utm=qr stays intact).
 
 [build]
   publish = "."
@@ -26,6 +23,6 @@
 
 [[redirects]]
   from = "/*"
-  to = "https://gerona12.netlify.app/:splat"
+  to = "https://gerona12.netlify.app/ar/menu-original"
   status = 301
   force = true
