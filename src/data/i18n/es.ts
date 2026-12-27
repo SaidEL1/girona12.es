@@ -103,6 +103,11 @@ export const es: Dictionary = {
     jumpConfirm: "Ir",
     jumpCancel: "Cancelar",
   },
+  menuTicker: {
+    label: "Mensaje del restaurante",
+    message:
+      "El restaurante Gerona 12 les desea un feliz Año Nuevo, con salud, comodidad y bienestar. Disfruten de la comida, tómense su tiempo y siéntanse a gusto en el restaurante.",
+  },
   siteLockPage: {
     title: "Sitio temporalmente restringido",
     headline: "El sitio web completo estará disponible en breve",

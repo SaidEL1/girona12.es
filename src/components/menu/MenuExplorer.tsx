@@ -51,7 +51,7 @@ export function MenuExplorer({
   const showNoResults = hasSourceItems && filtered.length === 0;
 
   return (
-    <section className="bg-[var(--color-ivory)] pb-24 pt-28 sm:pt-32">
+    <section className="bg-[var(--color-ivory)] pb-24 pt-[calc(7rem+var(--menu-ticker-height))] sm:pt-[calc(8rem+var(--menu-ticker-height))]">
       <Container className="space-y-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

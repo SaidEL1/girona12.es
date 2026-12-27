@@ -60,7 +60,7 @@ export default async function OriginalMenuPage({
   return (
     <section
       aria-label={copy.title}
-      className="min-h-screen bg-[var(--color-deep-green)] pt-16 sm:pt-[4.25rem]"
+      className="min-h-screen bg-[var(--color-deep-green)] pt-[calc(4rem+var(--menu-ticker-height))] sm:pt-[calc(4.25rem+var(--menu-ticker-height))]"
     >
       <OriginalMenuViewer
         brandWordmark={dictionary.brand.wordmark}

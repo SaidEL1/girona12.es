@@ -39,6 +39,11 @@
   --brand-pattern-opacity-whisper: 0.09;
   --brand-ornament-max-height: 7.5rem;
   --brand-border-strip-height: 1.35rem;
+  --menu-ticker-height: 0px;
+}
+
+html:has(.menu-ticker) {
+  --menu-ticker-height: 2.5rem;
 }
 
 @theme inline {
@@ -187,4 +192,112 @@
 
 @utility animate-soft-glow {
   animation: soft-glow 3.5s ease-in-out infinite alternate;
+}
+
+.menu-ticker {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  height: var(--menu-ticker-height);
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent);
+  background: color-mix(in srgb, var(--brand-deep-green) 96%, black);
+  color: var(--brand-ivory);
+}
+
+.menu-ticker-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.menu-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: menu-ticker-scroll-ltr 42s linear infinite;
+}
+
+.menu-ticker:hover .menu-ticker-track,
+.menu-ticker:focus-within .menu-ticker-track {
+  animation-play-state: paused;
+}
+
+[dir="rtl"] .menu-ticker-track {
+  animation-name: menu-ticker-scroll-rtl;
+}
+
+.menu-ticker-copy {
+  flex: none;
+  padding-inline: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--brand-gold);
+}
+
+[dir="rtl"] .menu-ticker-copy {
+  font-family: var(--font-arabic-sans), "Noto Sans Arabic", "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+
+@keyframes menu-ticker-scroll-ltr {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes menu-ticker-scroll-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.menu-ticker) {
+    --menu-ticker-height: 4.85rem;
+  }
+
+  .menu-ticker {
+    height: auto;
+    min-height: var(--menu-ticker-height);
+    padding-block: 0.45rem;
+  }
+
+  .menu-ticker-viewport {
+    overflow: visible;
+  }
+
+  .menu-ticker-track {
+    display: block;
+    width: 100%;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .menu-ticker-copy {
+    display: block;
+    padding-inline: 0.85rem;
+    white-space: normal;
+    text-align: start;
+  }
+
+  .menu-ticker-copy[aria-hidden],
+  .menu-ticker-copy + .menu-ticker-copy {
+    display: none;
+  }
+
+  .menu-ticker-sep {
+    display: none;
+  }
 }
