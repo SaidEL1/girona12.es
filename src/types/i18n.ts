@@ -116,6 +116,11 @@ export interface Dictionary {
     jumpConfirm: string;
     jumpCancel: string;
   };
+  /** Holiday greeting shown as a news-style ticker on menu pages. */
+  menuTicker: {
+    label: string;
+    message: string;
+  };
   /** Temporary notice while non-menu pages stay locked pending payment. */
   siteLockPage: {
     title: string;

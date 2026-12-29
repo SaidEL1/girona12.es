@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { localizedPath, originalMenuPath } from "@/lib/i18n";
+import { MenuTicker } from "@/components/menu/MenuTicker";
+import { isMenuPathname, localizedPath, originalMenuPath } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import type { Dictionary, LocaleCode } from "@/types";
 
@@ -24,6 +25,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
   const homePath = localizedPath(locale);
   const menuPath = originalMenuPath(locale);
   const isHome = pathname === homePath || pathname === `${homePath}/`;
+  const showMenuTicker = isMenuPathname(pathname);
 
 
   const navLinks = [
@@ -70,9 +72,13 @@ export function Header({ locale, dictionary }: HeaderProps) {
 
   return (
     <>
+      {showMenuTicker ? (
+        <MenuTicker locale={locale} dictionary={dictionary} />
+      ) : null}
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
+          "site-header fixed inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter,top] duration-500",
+          showMenuTicker ? "top-[var(--menu-ticker-height)]" : "top-0",
           solid
             ? "border-b border-[var(--color-gold)]/25 bg-[var(--color-deep-green)]/96 text-[var(--color-ivory)] backdrop-blur-md"
             : "border-b border-transparent bg-transparent text-[var(--color-ivory)]",

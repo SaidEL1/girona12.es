@@ -138,7 +138,7 @@ export function OriginalMenuViewer({
 
   return (
     <div className="bg-[var(--color-deep-green)] text-[var(--color-ivory)]">
-      <div className="sticky top-[3.75rem] z-40 border-b border-[var(--color-gold)]/35 bg-[var(--color-deep-green)]/95 backdrop-blur-md sm:top-[4.25rem]">
+      <div className="sticky top-[calc(3.75rem+var(--menu-ticker-height))] z-40 border-b border-[var(--color-gold)]/35 bg-[var(--color-deep-green)]/95 backdrop-blur-md sm:top-[calc(4.25rem+var(--menu-ticker-height))]">
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-lg leading-none tracking-[0.04em] text-[var(--color-gold)] sm:text-xl">
@@ -197,7 +197,7 @@ export function OriginalMenuViewer({
             ref={(node) => {
               pageRefs.current[index] = node;
             }}
-            className="scroll-mt-[7.5rem] bg-[var(--color-deep-green)] sm:scroll-mt-[8.5rem]"
+            className="scroll-mt-[calc(7.5rem+var(--menu-ticker-height))] bg-[var(--color-deep-green)] sm:scroll-mt-[calc(8.5rem+var(--menu-ticker-height))]"
           >
             {/* Native <img> preserves original WebP bytes (no Next optimizer). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

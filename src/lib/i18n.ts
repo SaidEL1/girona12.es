@@ -46,6 +46,17 @@ export function dataMenuPath(locale: LocaleCode): string {
   return localizedPath(locale, "/menu");
 }
 
+/** True for the public original menu and the dataset menu list. */
+export function isMenuPathname(pathname: string): boolean {
+  return (
+    pathname === "/menu-original" ||
+    pathname.startsWith("/menu-original/") ||
+    pathname === "/menu" ||
+    pathname.startsWith("/menu/") ||
+    /^\/(?:es|en|ar)\/(?:menu-original|menu)(?:\/|$)/.test(pathname)
+  );
+}
+
 /** Swap the locale segment of a pathname (e.g. /es → /ar). */
 export function replaceLocaleInPathname(
   pathname: string,

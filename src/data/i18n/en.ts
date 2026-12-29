@@ -103,6 +103,11 @@ export const en: Dictionary = {
     jumpConfirm: "Go",
     jumpCancel: "Cancel",
   },
+  menuTicker: {
+    label: "A message from the restaurant",
+    message:
+      "Gerona 12 wishes you a happy new year, with health, comfort, and wellbeing. Enjoy your meal, take your time, and feel at ease in the restaurant.",
+  },
   siteLockPage: {
     title: "Website temporarily restricted",
     headline: "The full website will be available soon",
